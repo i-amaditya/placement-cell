@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+   // Suppress experimental warning for 'reactCompiler' - not needed for basic app
+   // experimental: {
+   //   reactCompiler: true, // Enable React Compiler (optional, might cause issues)
+   // },
 };
 
 export default nextConfig;
