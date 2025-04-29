@@ -45,9 +45,10 @@ export function StatsDashboard() {
       <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
         IIIT Pune boasts consistently high placement rates with students securing positions in top-tier companies across various sectors. Explore our key metrics below.
       </p>
-      {/* Stat Cards Grid - Kept text-left for card content readability */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12 text-left">
-        <Card className="hover:shadow-lg transition-shadow duration-300">
+      {/* Stat Cards Grid - Removed text-left, allow text-center from section */}
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12">
+        {/* Individual cards remain text-left internally for readability */}
+        <Card className="hover:shadow-lg transition-shadow duration-300 text-left">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Offers</CardTitle>
             <Award className="h-4 w-4 text-muted-foreground" />
@@ -57,7 +58,7 @@ export function StatsDashboard() {
             <p className="text-xs text-muted-foreground">in the last placement season</p>
           </CardContent>
         </Card>
-        <Card className="hover:shadow-lg transition-shadow duration-300">
+        <Card className="hover:shadow-lg transition-shadow duration-300 text-left">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Average Salary (LPA)</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
@@ -67,7 +68,7 @@ export function StatsDashboard() {
             <p className="text-xs text-muted-foreground">+9% from last year</p>
           </CardContent>
         </Card>
-         <Card className="hover:shadow-lg transition-shadow duration-300">
+         <Card className="hover:shadow-lg transition-shadow duration-300 text-left">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Highest Salary (LPA)</CardTitle>
             <TrendingUp className="h-4 w-4 text-accent" />
@@ -77,7 +78,7 @@ export function StatsDashboard() {
             <p className="text-xs text-muted-foreground">International Offer</p>
           </CardContent>
         </Card>
-        <Card className="hover:shadow-lg transition-shadow duration-300">
+        <Card className="hover:shadow-lg transition-shadow duration-300 text-left">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Companies Visited</CardTitle>
             <Building className="h-4 w-4 text-muted-foreground" />
@@ -89,8 +90,8 @@ export function StatsDashboard() {
         </Card>
       </div>
 
-      {/* Chart and Table Grid - Kept text-left for overall grid item alignment */}
-      <div className="grid gap-8 text-left">
+      {/* Chart and Table Grid - Removed text-left, allow text-center from section */}
+      <div className="grid gap-8">
          <Card className="hover:shadow-lg transition-shadow duration-300">
             {/* Card Header explicitly centered */}
             <CardHeader className="text-center">
@@ -98,7 +99,7 @@ export function StatsDashboard() {
                 <CardDescription>Lakhs Per Annum (LPA) over recent years</CardDescription>
             </CardHeader>
             <CardContent>
-                <ChartContainer config={chartConfig} className="h-[300px] w-full">
+                <ChartContainer config={chartConfig} className="h-[300px] w-full max-w-3xl mx-auto"> {/* Added max-width and mx-auto for chart centering */}
                    <ResponsiveContainer width="100%" height="100%">
                      <BarChart accessibilityLayer data={chartData} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
                         <CartesianGrid vertical={false} strokeDasharray="3 3" />
@@ -118,7 +119,7 @@ export function StatsDashboard() {
             </CardContent>
          </Card>
 
-         <Card className="hover:shadow-lg transition-shadow duration-300">
+         <Card className="hover:shadow-lg transition-shadow duration-300 max-w-4xl mx-auto w-full"> {/* Added max-width and mx-auto for table centering */}
              {/* Card Header explicitly centered */}
             <CardHeader className="text-center">
                 <CardTitle>Recent Placements Highlights</CardTitle>

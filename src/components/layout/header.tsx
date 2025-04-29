@@ -20,7 +20,8 @@ export function Header() {
             IIIT Pune Placements
           </span>
         </Link>
-        <nav className="hidden md:flex gap-6 flex-1">
+        {/* Removed flex-1 to allow the right section to push the button to the end */}
+        <nav className="hidden md:flex gap-6">
           {navItems.map((item) => (
             <Link
               key={item.name}
@@ -31,6 +32,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        {/* This div now correctly pushes content to the right due to flex-1 */}
         <div className="flex flex-1 items-center justify-end space-x-4">
           {/* Placeholder for potential future elements like Auth */}
           <Button variant="outline" size="sm" className="hidden sm:inline-flex">

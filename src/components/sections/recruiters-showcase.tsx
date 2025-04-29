@@ -64,7 +64,8 @@ export function RecruitersShowcase() {
       <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
         We are proud to partner with a diverse range of leading companies from various industries who recognize the talent at IIIT Pune.
       </p>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+      {/* Adjusted grid to center content by using max-width and mx-auto */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 max-w-6xl mx-auto">
         {recruiters.map((recruiter) => (
           <Card key={recruiter.name} className="overflow-hidden group hover:shadow-md transition-shadow duration-300">
             <CardContent className="p-4 flex flex-col items-center justify-center aspect-square relative">

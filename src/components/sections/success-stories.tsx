@@ -41,9 +41,10 @@ export function SuccessStories() {
         <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
           Hear directly from our alumni about their journey at IIIT Pune and how it shaped their careers.
         </p>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 text-left"> {/* Reset text align for cards */}
+        {/* Adjusted grid to center content by using max-width and mx-auto */}
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto"> {/* Reset text align for cards */}
           {stories.map((story) => (
-            <Card key={story.name} className="flex flex-col hover:shadow-lg transition-shadow duration-300">
+            <Card key={story.name} className="flex flex-col hover:shadow-lg transition-shadow duration-300 text-left"> {/* Card content remains text-left */}
               <CardHeader className="flex-row gap-4 items-center">
                  <Avatar className="h-12 w-12">
                    <AvatarImage src={story.image} alt={story.name} />
