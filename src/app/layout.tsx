@@ -7,7 +7,8 @@ import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
-import { SettingsProvider, useSettings } from '@/context/settings-context';
+import { SettingsProvider } from '@/context/settings-context';
+import { BodyWrapper } from '@/components/layout/body-wrapper'; // Import the new client component
 
 export const metadata: Metadata = {
   title: 'IIIT Pune Placements Hub',
@@ -16,25 +17,6 @@ export const metadata: Metadata = {
     // icon: "/favicon.ico", // Avoid generating non-textual files per instructions
   },
 };
-
-// Inner component to access settings context for applying styles
-function BodyStyling({ children }: { children: React.ReactNode }) {
-  const { textSizeMultiplier, highlightLinks } = useSettings();
-
-  return (
-    <body
-      className={cn(
-        GeistSans.variable,
-        GeistMono.variable,
-        'antialiased min-h-screen flex flex-col font-sans'
-      )}
-      style={{ fontSize: `${textSizeMultiplier * 100}%` }} // Apply text size multiplier
-      data-highlight-links={highlightLinks} // Apply link highlighting attribute
-    >
-      {children}
-    </body>
-  );
-}
 
 
 export default function RootLayout({
@@ -45,23 +27,32 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth">
        {/* suppressHydrationWarning is recommended by next-themes */}
-       <SettingsProvider>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
+       <body
+          className={cn(
+            GeistSans.variable,
+            GeistMono.variable,
+            'antialiased min-h-screen flex flex-col font-sans' // Static classes remain here
+          )}
         >
-           <BodyStyling>
-              <Header />
-              <main className="flex-grow"> {/* Ensure main content area can grow */}
-                {children}
-              </main>
-              <Footer />
-              <Toaster />
-           </BodyStyling>
-        </ThemeProvider>
-      </SettingsProvider>
+          <SettingsProvider>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+            >
+              {/* BodyWrapper now handles dynamic styles from context */}
+              <BodyWrapper>
+                <Header />
+                <main className="flex-grow"> {/* Ensure main content area can grow */}
+                  {children}
+                </main>
+                <Footer />
+                <Toaster />
+              </BodyWrapper>
+            </ThemeProvider>
+          </SettingsProvider>
+       </body>
     </html>
   );
 }
