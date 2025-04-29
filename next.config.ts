@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'scontent.fpnq9-1.fna.fbcdn.net', // Added for IIIT Pune logo from Facebook CDN
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
    // Suppress experimental warning for 'reactCompiler' - not needed for basic app

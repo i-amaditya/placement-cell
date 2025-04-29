@@ -5,28 +5,13 @@ import { Menu } from 'lucide-react';
 import { SettingsButton } from '@/components/settings-button'; // Import the SettingsButton
 import Image from 'next/image'; // Import Image component
 
-// Placeholder SVG for IIITP Logo
-const IiitpLogoPlaceholder = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 100 100" // Simple square viewBox
-    className="h-8 w-8 text-primary" // Adjust size as needed
-    fill="currentColor" // Use primary color
-  >
-    <title>IIIT Pune Logo Placeholder</title>
-    {/* Simple shield shape */}
-    <path d="M50 10 L10 30 L10 70 L50 90 L90 70 L90 30 Z" stroke="currentColor" strokeWidth="5" fill="none" />
-    {/* Placeholder text */}
-    <text x="50" y="55" fontSize="15" textAnchor="middle" fill="hsl(var(--primary-foreground))">IIITP</text>
-  </svg>
-);
+// Placeholder SVG for IIITP Logo - No longer needed, replaced by Image
+// const IiitpLogoPlaceholder = () => ( ... );
 
 
 export function Header() {
   const navItems = [
     { name: 'Home', href: '#hero'}, // Changed href to #hero or simply /
-    // { name: 'Overview', href: '#overview'}, // Removed
-    // { name: 'Mission & Vision', href: '#mission-vision'}, // Removed
     { name: 'Placement Statistics', href: '#dashboard' },
     { name: 'Our Recruiters', href: '#recruiters' }, // Renamed from Recruiters
     { name: 'Important Links', href: '#important-links' },
@@ -37,11 +22,16 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center px-4 sm:px-6 lg:px-8"> {/* Added responsive padding */}
         <Link href="/" className="mr-4 flex items-center space-x-2"> {/* Reduced margin-right */}
-           {/* Replace Briefcase with IIITP Logo Placeholder */}
-           {/* <Briefcase className="h-6 w-6 text-primary shrink-0" /> */}
-           {/* If you have the logo file at public/logos/iiitp-logo.png */}
-           {/* <Image src="/logos/iiitp-logo.png" alt="IIIT Pune Logo" width={32} height={32} className="h-8 w-8 shrink-0" /> */}
-           <IiitpLogoPlaceholder /> {/* Using the placeholder SVG */}
+           {/* Replace placeholder with actual logo */}
+           <Image
+             src="https://scontent.fpnq9-1.fna.fbcdn.net/v/t39.30808-1/301138980_572104734613251_5693460100897116243_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=101&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=H-Bw6ymkSg4Q7kNvwGA3Ny9&_nc_oc=Adm34ln8ouCrNb7K2UKdBJ574fw46wOBwhPHGmslzix6i0hj_1V7Vh2OVr9OyiVFe5w&_nc_zt=24&_nc_ht=scontent.fpnq9-1.fna&_nc_gid=6pNSviZqcNuh2_tk68bL7w&oh=00_AfGT_sJuDok7Pgg9VysBOqa919pS0QcmawayW4klGOfFJw&oe=681653D9"
+             alt="IIIT Pune Logo"
+             width={32} // Adjust width as needed
+             height={32} // Adjust height as needed
+             className="h-8 w-8 shrink-0 rounded-full" // Added rounded-full for potentially better look
+             unoptimized={false} // Allow optimization unless issues arise
+           />
+           {/* <IiitpLogoPlaceholder /> */} {/* Placeholder removed */}
           <span className="font-bold sm:inline-block text-primary text-sm sm:text-base whitespace-nowrap"> {/* Adjusted text size, added nowrap */}
             IIIT Pune Placements
           </span>
