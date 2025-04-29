@@ -55,14 +55,15 @@ export function HeroSection() {
             style={{ objectFit: 'cover', objectPosition: 'center' }}
             className={cn(
               "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-              index === currentIndex ? "opacity-20" : "opacity-0" // Dimmer opacity
+              // Increased opacity in light mode for better visibility, kept darker in dark mode
+              index === currentIndex ? "opacity-40 dark:opacity-20" : "opacity-0"
             )}
             priority={index === 0} // Prioritize loading the first image
             // Removed unoptimized unless specific issues arise with these URLs
           />
         ))}
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background"></div>
+        {/* Gradient Overlay - Less intense in light mode */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/30 to-background dark:from-background/80 dark:via-background/50 dark:to-background"></div>
       </div>
 
       {/* Centered Content */}
