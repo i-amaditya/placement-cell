@@ -1,21 +1,14 @@
 import type { Metadata } from 'next';
-import { GeistSans } from 'geist/font/sans'; // Import GeistSans from geist/font/sans
-import { GeistMono } from 'geist/font/mono';   // Import GeistMono from geist/font/mono
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
-const geistSans = GeistSans({
-  variable: '--font-geist-sans',
-  // subsets aren't needed for Geist fonts in this manner
-});
-
-const geistMono = GeistMono({
-  variable: '--font-geist-mono',
-  // subsets aren't needed for Geist fonts in this manner
-});
+// These are objects containing font information, including the CSS variable name.
+// They are not functions to be called.
 
 export const metadata: Metadata = {
   title: 'IIIT Pune Placements Hub',
@@ -35,13 +28,13 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body
         className={cn(
-          geistSans.variable, // Apply Geist Sans variable
-          geistMono.variable,  // Apply Geist Mono variable
-          'antialiased min-h-screen flex flex-col font-sans' // Use font-sans which will default to --font-geist-sans
+          GeistSans.variable, // Apply Geist Sans variable directly
+          GeistMono.variable,  // Apply Geist Mono variable directly
+          'antialiased min-h-screen flex flex-col font-sans' // font-sans will use --font-geist-sans
         )}
       >
         <Header />
-        <main>
+        <main className="flex-grow"> {/* Ensure main content area can grow */}
           {children}
         </main>
         <Footer />

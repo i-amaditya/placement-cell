@@ -11,8 +11,9 @@ export default {
   theme: {
   	extend: {
       fontFamily: {
-        sans: ["var(--font-geist-sans)", ...fontFamily.sans], // Add Geist Sans
-        mono: ["var(--font-geist-mono)", ...fontFamily.mono],   // Add Geist Mono
+        // Use the CSS variable names directly as defined in layout.tsx
+        sans: ["var(--font-geist-sans)", ...fontFamily.sans],
+        mono: ["var(--font-geist-mono)", ...fontFamily.mono],
       },
   		colors: {
   			background: 'hsl(var(--background))',
