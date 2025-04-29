@@ -33,7 +33,7 @@ export function Header() {
            />
            {/* <IiitpLogoPlaceholder /> */} {/* Placeholder removed */}
           <span className="font-bold sm:inline-block text-primary text-sm sm:text-base whitespace-nowrap"> {/* Adjusted text size, added nowrap */}
-            IIIT Pune Placements
+            IIIT Pune (CDCRC)
           </span>
         </Link>
         {/* Main navigation */}
