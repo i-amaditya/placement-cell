@@ -56,3 +56,17 @@ EMAIL_SERVER_PASSWORD=your-email-password-or-app-password
 **Troubleshooting the "Email service is not configured" error:**
 
 If you see an error message like "Email service is not configured on the server" when submitting the contact form, it means the environment variables listed above are missing or incorrect in your `.env` file. Please double-check the file, ensure all required values are present, and restart your development server.
+
+## IIIT Pune Logo
+
+The application header (`src/components/layout/header.tsx`) currently uses a placeholder SVG for the IIIT Pune logo because image files cannot be directly added in this environment. To use the actual logo:
+
+1.  Obtain the logo image file (e.g., `iiitp-logo.png`).
+2.  Create a `public/logos` directory in your project if it doesn't exist.
+3.  Place the logo file inside `public/logos`.
+4.  In `src/components/layout/header.tsx`, uncomment the `Image` component line and comment out or remove the `<IiitpLogoPlaceholder />` line:
+    ```tsx
+    // Replace placeholder with actual logo if available
+    <Image src="/logos/iiitp-logo.png" alt="IIIT Pune Logo" width={32} height={32} className="h-8 w-8 shrink-0" />
+    {/* <IiitpLogoPlaceholder /> */}
+    ```

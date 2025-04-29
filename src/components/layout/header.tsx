@@ -1,25 +1,47 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Briefcase } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { SettingsButton } from '@/components/settings-button'; // Import the SettingsButton
+import Image from 'next/image'; // Import Image component
+
+// Placeholder SVG for IIITP Logo
+const IiitpLogoPlaceholder = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 100 100" // Simple square viewBox
+    className="h-8 w-8 text-primary" // Adjust size as needed
+    fill="currentColor" // Use primary color
+  >
+    <title>IIIT Pune Logo Placeholder</title>
+    {/* Simple shield shape */}
+    <path d="M50 10 L10 30 L10 70 L50 90 L90 70 L90 30 Z" stroke="currentColor" strokeWidth="5" fill="none" />
+    {/* Placeholder text */}
+    <text x="50" y="55" fontSize="15" textAnchor="middle" fill="hsl(var(--primary-foreground))">IIITP</text>
+  </svg>
+);
+
 
 export function Header() {
   const navItems = [
-    { name: 'Overview', href: '#overview'},
-    { name: 'Mission & Vision', href: '#mission-vision'},
-    { name: 'Placement Statistics', href: '#dashboard' }, // Renamed from Dashboard
-    { name: 'Success Stories', href: '#stories' },
-    { name: 'Recruiters', href: '#recruiters' },
-    { name: 'Important Links', href: '#important-links' }, // Added Important Links
-    { name: 'Contact', href: '#contact' }, // Added Contact
+    { name: 'Home', href: '#hero'}, // Changed href to #hero or simply /
+    // { name: 'Overview', href: '#overview'}, // Removed
+    // { name: 'Mission & Vision', href: '#mission-vision'}, // Removed
+    { name: 'Placement Statistics', href: '#dashboard' },
+    { name: 'Our Recruiters', href: '#recruiters' }, // Renamed from Recruiters
+    { name: 'Important Links', href: '#important-links' },
+    { name: 'Contact', href: '#contact' },
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center px-4 sm:px-6 lg:px-8"> {/* Added responsive padding */}
         <Link href="/" className="mr-4 flex items-center space-x-2"> {/* Reduced margin-right */}
-           <Briefcase className="h-6 w-6 text-primary shrink-0" /> {/* Added shrink-0 */}
+           {/* Replace Briefcase with IIITP Logo Placeholder */}
+           {/* <Briefcase className="h-6 w-6 text-primary shrink-0" /> */}
+           {/* If you have the logo file at public/logos/iiitp-logo.png */}
+           {/* <Image src="/logos/iiitp-logo.png" alt="IIIT Pune Logo" width={32} height={32} className="h-8 w-8 shrink-0" /> */}
+           <IiitpLogoPlaceholder /> {/* Using the placeholder SVG */}
           <span className="font-bold sm:inline-block text-primary text-sm sm:text-base whitespace-nowrap"> {/* Adjusted text size, added nowrap */}
             IIIT Pune Placements
           </span>
@@ -56,9 +78,14 @@ export function Header() {
                    <Link
                      key={item.name}
                      href={item.href}
+                     // Use SheetClose for smooth closing on navigation (optional)
+                     // asChild
                      className="block px-2 py-1 text-base font-medium hover:text-primary" // Adjusted text size
+                     // onClick={() => { /* Add logic to close sheet if not using SheetClose */ }}
                    >
-                     {item.name}
+                     {/* <SheetClose> */}
+                       {item.name}
+                     {/* </SheetClose> */}
                    </Link>
                  ))}
                  <Button variant="outline" className="mt-4 w-full"> {/* Made button full width */}
