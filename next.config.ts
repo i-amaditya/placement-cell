@@ -22,6 +22,18 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org', // Added for Wikimedia images
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.iiitp.ac.in', // Added for IIIT Pune website images
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
    // Suppress experimental warning for 'reactCompiler' - not needed for basic app

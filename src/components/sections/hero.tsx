@@ -8,10 +8,14 @@ import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 
 const imageUrls = [
-  "https://picsum.photos/seed/iiitpune-banner1/1920/1080",
-  "https://picsum.photos/seed/iiitpune-banner2/1920/1080",
-  "https://picsum.photos/seed/iiitpune-banner3/1920/1080",
-  "https://picsum.photos/seed/iiitpune-banner4/1920/1080",
+  // Use the provided valid image URLs
+  "https://upload.wikimedia.org/wikipedia/commons/7/71/View_of_Academic_Building%2C_IIITP.jpg",
+  "https://www.iiitp.ac.in/sites/default/files/styles/banner_image/public/2024-05/DSC05640%20%281%29%20%281%29%20%281%29.jpg?itok=65QKNdDp",
+  // Reuse one or add another relevant image if available
+  // Using the wikimedia image again for variety
+  "https://upload.wikimedia.org/wikipedia/commons/7/71/View_of_Academic_Building%2C_IIITP.jpg",
+  // Optional: Add another image if needed
+  // "https://picsum.photos/seed/iiitpune-banner4/1920/1080", // Kept one placeholder for now
 ];
 
 const SLIDE_INTERVAL = 5000; // 5 seconds
@@ -32,26 +36,29 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className={cn(
-      "relative min-h-screen flex items-center justify-center overflow-hidden transition-opacity duration-1000 ease-in-out py-0", // Removed default section padding
-       isLoaded ? "opacity-100" : "opacity-0" // Fade in on load
-      )}>
+    <section
+      id="hero" // Added ID for potential navigation
+      className={cn(
+        "relative min-h-screen flex items-center justify-center overflow-hidden transition-opacity duration-1000 ease-in-out py-0", // Removed default section padding
+        isLoaded ? "opacity-100" : "opacity-0" // Fade in on load
+      )}
+    >
       {/* Background Image Slider */}
       <div className="absolute inset-0 z-[-1]">
         {imageUrls.map((url, index) => (
           <Image
-            key={url}
+            key={url + index} // Added index to key for potential duplicate URLs
             src={url}
-            alt={`IIIT Pune Placements Banner ${index + 1}`}
+            alt={`IIIT Pune Campus Banner ${index + 1}`}
             fill
-            objectFit="cover"
-            objectPosition="center"
+            sizes="100vw" // Ensure image covers viewport width
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
             className={cn(
               "absolute inset-0 transition-opacity duration-1000 ease-in-out",
               index === currentIndex ? "opacity-20" : "opacity-0" // Dimmer opacity
             )}
-            priority={index === 0}
-            unoptimized // Using picsum, avoid optimization limits if applicable
+            priority={index === 0} // Prioritize loading the first image
+            // Removed unoptimized unless specific issues arise with these URLs
           />
         ))}
         {/* Gradient Overlay */}
