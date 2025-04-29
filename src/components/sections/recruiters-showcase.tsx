@@ -26,7 +26,7 @@ const recruiters = [
 // Placeholder SVG function for missing logos
 const PlaceholderLogo = ({ name }: { name: string }) => (
   <div className="w-full h-16 bg-muted flex items-center justify-center rounded">
-    <span className="text-sm text-muted-foreground font-semibold">{name}</span>
+    <span className="text-xs sm:text-sm text-muted-foreground font-semibold text-center px-1">{name}</span> {/* Added text-center and padding */}
   </div>
 );
 
@@ -47,9 +47,9 @@ const RecruiterLogo = ({ src, alt, name }: { src: string, alt: string, name: str
     <Image
       src={src}
       alt={alt}
-      width={100} // Provide appropriate dimensions
-      height={64}  // Provide appropriate dimensions
-      className="h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+      width={100}
+      height={64}
+      className="h-12 sm:h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300" // Adjusted height for smaller screens
       onError={() => setError(true)}
       style={{ width: 'auto' }} // Allow natural aspect ratio scaling
     />
@@ -59,16 +59,16 @@ const RecruiterLogo = ({ src, alt, name }: { src: string, alt: string, name: str
 
 export function RecruitersShowcase() {
   return (
-    <section id="recruiters" className="container text-center py-12 md:py-16 lg:py-20"> {/* Ensure section text is centered and add padding */}
-      <h2 className="text-3xl font-bold mb-8">Our Esteemed Recruiters</h2>
-      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
+    <section id="recruiters" className="container text-center"> {/* Removed default py padding, use section padding from globals */}
+      <h2 className="mb-8">Our Esteemed Recruiters</h2>
+      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
         We are proud to partner with a diverse range of leading companies from various industries who recognize the talent at IIIT Pune.
       </p>
-      {/* Adjusted grid to center content by using max-width and mx-auto */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 max-w-6xl mx-auto">
+      {/* Adjusted grid for better responsiveness */}
+      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4 sm:gap-6 max-w-6xl mx-auto">
         {recruiters.map((recruiter) => (
           <Card key={recruiter.name} className="overflow-hidden group hover:shadow-md transition-shadow duration-300">
-            <CardContent className="p-4 flex flex-col items-center justify-center aspect-square relative">
+            <CardContent className="p-3 sm:p-4 flex flex-col items-center justify-center aspect-square relative"> {/* Adjusted padding */}
                <RecruiterLogo
                  src={recruiter.logo}
                  alt={`${recruiter.name} logo`}
@@ -77,16 +77,16 @@ export function RecruitersShowcase() {
 
               {/* Link overlay - appears on hover */}
               <Link href={recruiter.website} target="_blank" rel="noopener noreferrer"
-                    className="absolute inset-0 bg-primary/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg">
-                 <Button variant="secondary" size="sm" className="text-primary-foreground bg-primary hover:bg-primary/90">
-                   Careers <ExternalLink className="ml-1 h-4 w-4" />
+                    className="absolute inset-0 bg-primary/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg p-2"> {/* Added padding */}
+                 <Button variant="secondary" size="sm" className="text-primary-foreground bg-primary hover:bg-primary/90 text-xs sm:text-sm"> {/* Adjusted text size */}
+                   Careers <ExternalLink className="ml-1 h-3 w-3 sm:h-4 sm:w-4" /> {/* Adjusted icon size */}
                  </Button>
               </Link>
             </CardContent>
           </Card>
         ))}
       </div>
-       <div className="text-center mt-12"> {/* text-center inherited */}
+       <div className="text-center mt-12">
          <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
            Become a Recruiter
          </Button>

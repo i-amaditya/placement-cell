@@ -35,29 +35,29 @@ const stories = [
 
 export function SuccessStories() {
   return (
-    <section id="stories" className="bg-secondary py-12 md:py-16 lg:py-20"> {/* Added standard section padding */}
-      <div className="container text-center"> {/* Ensure container text is centered */}
-        <h2 className="text-3xl font-bold mb-8">Student Success Stories</h2>
-        <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
+    <section id="stories" className="bg-secondary"> {/* Removed default py padding, use section padding from globals */}
+      <div className="container text-center">
+        <h2 className="mb-8">Student Success Stories</h2>
+        <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
           Hear directly from our alumni about their journey at IIIT Pune and how it shaped their careers.
         </p>
-        {/* Adjusted grid to center content by using max-width and mx-auto */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto"> {/* Reset text align for cards */}
+        {/* Adjusted grid for responsiveness */}
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-1 lg:grid-cols-3 max-w-6xl mx-auto">
           {stories.map((story) => (
-            <Card key={story.name} className="flex flex-col hover:shadow-lg transition-shadow duration-300 text-left"> {/* Card content remains text-left */}
+            <Card key={story.name} className="flex flex-col hover:shadow-lg transition-shadow duration-300 text-left h-full"> {/* Ensured card takes full height */}
               <CardHeader className="flex-row gap-4 items-center">
                  <Avatar className="h-12 w-12">
                    <AvatarImage src={story.image} alt={story.name} />
                    <AvatarFallback>{story.avatarFallback}</AvatarFallback>
                  </Avatar>
                  <div>
-                    <CardTitle>{story.name}</CardTitle>
+                    <CardTitle className="text-lg sm:text-xl">{story.name}</CardTitle> {/* Responsive title */}
                     <p className="text-sm text-muted-foreground">Batch of {story.batch} | {story.company}</p>
                  </div>
               </CardHeader>
-              <CardContent className="flex-grow">
+              <CardContent className="flex-grow"> {/* Allow content to grow */}
                  <Quote className="h-6 w-6 text-primary mb-2" />
-                <p className="text-muted-foreground italic">"{story.quote}"</p>
+                <p className="text-muted-foreground italic text-sm sm:text-base">"{story.quote}"</p> {/* Responsive quote text */}
               </CardContent>
                <CardFooter>
                  <p className="text-sm font-medium">Placed as: {story.role}</p>

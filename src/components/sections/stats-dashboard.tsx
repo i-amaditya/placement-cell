@@ -1,8 +1,7 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { TrendingUp, Award, Building } from 'lucide-react'; // Removed unused Users icon
+import { TrendingUp, Award, Building } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   ChartConfig,
@@ -18,8 +17,8 @@ const chartData = [
   { year: "2022", ctc: 16.2 },
   { year: "2023", ctc: 18.5 },
   { year: "2024", ctc: 20.1 },
-  { year: "2025", ctc: 21.8 }, // Added 2025 data
-  { year: "2026", ctc: 23.5 }, // Added 2026 data
+  { year: "2025", ctc: 21.8 },
+  { year: "2026", ctc: 23.5 },
 ];
 
 const chartConfig = {
@@ -40,14 +39,13 @@ const recentPlacements = [
 
 export function StatsDashboard() {
   return (
-    <section id="dashboard" className="container text-center py-12 md:py-16 lg:py-20"> {/* Added standard section padding */}
-      <h2 className="text-3xl font-bold mb-8">Placement Statistics</h2>
-      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
+    <section id="dashboard" className="container text-center"> {/* Removed default py padding, use section padding from globals */}
+      <h2 className="mb-8">Placement Statistics</h2>
+      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
         IIIT Pune boasts consistently high placement rates with students securing positions in top-tier companies across various sectors. Explore our key metrics below.
       </p>
-      {/* Stat Cards Grid - Removed text-left, allow text-center from section */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12">
-        {/* Individual cards remain text-left internally for readability */}
+      {/* Stat Cards Grid */}
+      <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12">
         <Card className="hover:shadow-lg transition-shadow duration-300 text-left">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Offers</CardTitle>
@@ -90,27 +88,27 @@ export function StatsDashboard() {
         </Card>
       </div>
 
-      {/* Chart and Table Grid - Removed text-left, allow text-center from section */}
-      <div className="grid gap-8">
-         <Card className="hover:shadow-lg transition-shadow duration-300">
-            {/* Card Header explicitly centered */}
+      {/* Chart and Table Grid */}
+      <div className="grid gap-8 lg:grid-cols-1"> {/* Changed to single column on large screens */}
+         <Card className="hover:shadow-lg transition-shadow duration-300 w-full max-w-4xl mx-auto"> {/* Ensured chart card takes full width within its container */}
             <CardHeader className="text-center">
                 <CardTitle>Average CTC Trend</CardTitle>
                 <CardDescription>Lakhs Per Annum (LPA) over recent years</CardDescription>
             </CardHeader>
             <CardContent>
-                <ChartContainer config={chartConfig} className="h-[300px] w-full max-w-3xl mx-auto"> {/* Added max-width and mx-auto for chart centering */}
+                <ChartContainer config={chartConfig} className="h-[250px] sm:h-[300px] w-full"> {/* Adjusted height for responsiveness */}
                    <ResponsiveContainer width="100%" height="100%">
-                     <BarChart accessibilityLayer data={chartData} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
+                     <BarChart accessibilityLayer data={chartData} margin={{ top: 5, right: 5, left: -15, bottom: 5 }}> {/* Adjusted margins */}
                         <CartesianGrid vertical={false} strokeDasharray="3 3" />
                         <XAxis
                             dataKey="year"
                             tickLine={false}
                             tickMargin={10}
                             axisLine={false}
-                            tickFormatter={(value) => value} // Show full year
+                            tickFormatter={(value) => value}
+                            fontSize={10} // Smaller font size for x-axis ticks
                         />
-                        <YAxis tickLine={false} axisLine={false} tickMargin={10} unit="L"/>
+                        <YAxis tickLine={false} axisLine={false} tickMargin={10} unit="L" fontSize={10}/>
                         <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" nameKey="year" />} />
                         <Bar dataKey="ctc" fill="var(--color-ctc)" radius={4} />
                      </BarChart>
@@ -119,35 +117,35 @@ export function StatsDashboard() {
             </CardContent>
          </Card>
 
-         <Card className="hover:shadow-lg transition-shadow duration-300 max-w-4xl mx-auto w-full"> {/* Added max-width and mx-auto for table centering */}
-             {/* Card Header explicitly centered */}
+         <Card className="hover:shadow-lg transition-shadow duration-300 w-full max-w-4xl mx-auto overflow-x-auto"> {/* Added overflow-x-auto for table */}
             <CardHeader className="text-center">
                 <CardTitle>Recent Placements Highlights</CardTitle>
                  <CardDescription>A glimpse of recent successful placements.</CardDescription>
             </CardHeader>
             <CardContent>
-                 <Table>
-                   <TableHeader>
-                     <TableRow>
-                       {/* Table headers aligned for readability */}
-                       <TableHead className="w-[30%] text-left">Student</TableHead>
-                       <TableHead className="w-[30%] text-left">Company</TableHead>
-                       <TableHead className="w-[20%] text-right">Package</TableHead>
-                       <TableHead className="w-[20%] text-left">Role</TableHead>
-                     </TableRow>
-                   </TableHeader>
-                   <TableBody>
-                     {recentPlacements.map((placement) => (
-                       <TableRow key={placement.student}>
-                         {/* Table cells aligned for readability */}
-                         <TableCell className="font-medium text-left">{placement.student}</TableCell>
-                         <TableCell className="text-left">{placement.company}</TableCell>
-                         <TableCell className="text-right">{placement.package}</TableCell>
-                         <TableCell className="text-left">{placement.role}</TableCell>
-                       </TableRow>
-                     ))}
-                   </TableBody>
-                 </Table>
+                 {/* Added container div for responsive table scrolling */}
+                 <div className="overflow-x-auto">
+                     <Table className="min-w-[600px]"> {/* Set min-width for table */}
+                       <TableHeader>
+                         <TableRow>
+                           <TableHead className="w-[25%] text-left">Student</TableHead>
+                           <TableHead className="w-[25%] text-left">Company</TableHead>
+                           <TableHead className="w-[20%] text-right">Package</TableHead>
+                           <TableHead className="w-[30%] text-left">Role</TableHead>
+                         </TableRow>
+                       </TableHeader>
+                       <TableBody>
+                         {recentPlacements.map((placement) => (
+                           <TableRow key={placement.student}>
+                             <TableCell className="font-medium text-left">{placement.student}</TableCell>
+                             <TableCell className="text-left">{placement.company}</TableCell>
+                             <TableCell className="text-right">{placement.package}</TableCell>
+                             <TableCell className="text-left">{placement.role}</TableCell>
+                           </TableRow>
+                         ))}
+                       </TableBody>
+                     </Table>
+                 </div>
             </CardContent>
          </Card>
       </div>
