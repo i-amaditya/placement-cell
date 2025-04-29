@@ -31,6 +31,8 @@ const recentPlacements = [
  { student: "Priya Singh", company: "Microsoft", package: "32 LPA", role: "Data Scientist" },
  { student: "Rohan Verma", company: "Amazon", package: "30 LPA", role: "SDE" },
  { student: "Sneha Patil", company: "Flipkart", package: "28 LPA", role: "Product Analyst" },
+ { student: "Amit Kumar", company: "Adobe", package: "29 LPA", role: "Frontend Developer" }, // Added more data
+ { student: "Sunita Rao", company: "Salesforce", package: "31 LPA", role: "Backend Engineer" }, // Added more data
 ];
 
 export function StatsDashboard() {
@@ -83,14 +85,15 @@ export function StatsDashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      {/* Changed grid layout here: Removed lg:grid-cols-2 */}
+      <div className="grid gap-8">
          <Card className="hover:shadow-lg transition-shadow duration-300">
             <CardHeader>
                 <CardTitle>Average CTC Trend</CardTitle>
                 <CardDescription>Lakhs Per Annum (LPA) over the last 5 years</CardDescription>
             </CardHeader>
             <CardContent>
-                <ChartContainer config={chartConfig} className="h-[250px] w-full">
+                <ChartContainer config={chartConfig} className="h-[300px] w-full"> {/* Increased height slightly */}
                    <ResponsiveContainer width="100%" height="100%">
                      <BarChart accessibilityLayer data={chartData} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
                         <CartesianGrid vertical={false} strokeDasharray="3 3" />
@@ -119,10 +122,10 @@ export function StatsDashboard() {
                  <Table>
                    <TableHeader>
                      <TableRow>
-                       <TableHead>Student</TableHead>
-                       <TableHead>Company</TableHead>
-                       <TableHead className="text-right">Package</TableHead>
-                       {/* <TableHead>Role</TableHead> */}
+                       <TableHead className="w-[30%]">Student</TableHead> {/* Adjusted width */}
+                       <TableHead className="w-[30%]">Company</TableHead> {/* Adjusted width */}
+                       <TableHead className="w-[20%] text-right">Package</TableHead> {/* Adjusted width */}
+                       <TableHead className="w-[20%]">Role</TableHead> {/* Added Role back */}
                      </TableRow>
                    </TableHeader>
                    <TableBody>
@@ -131,7 +134,7 @@ export function StatsDashboard() {
                          <TableCell className="font-medium">{placement.student}</TableCell>
                          <TableCell>{placement.company}</TableCell>
                          <TableCell className="text-right">{placement.package}</TableCell>
-                         {/* <TableCell>{placement.role}</TableCell> */}
+                         <TableCell>{placement.role}</TableCell> {/* Added Role cell */}
                        </TableRow>
                      ))}
                    </TableBody>
