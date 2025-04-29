@@ -8,10 +8,11 @@ export function Header() {
   const navItems = [
     { name: 'Overview', href: '#overview'},
     { name: 'Mission & Vision', href: '#mission-vision'},
-    { name: 'Dashboard', href: '#dashboard' },
+    { name: 'Placement Statistics', href: '#dashboard' }, // Renamed from Dashboard
     { name: 'Success Stories', href: '#stories' },
     { name: 'Recruiters', href: '#recruiters' },
-    // { name: 'Contact', href: '#contact' }, // Example future link
+    { name: 'Important Links', href: '#important-links' }, // Added Important Links
+    { name: 'Contact', href: '#contact' }, // Added Contact
   ];
 
   return (
