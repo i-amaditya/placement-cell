@@ -1,27 +1,57 @@
+'use client';
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { cn } from '@/lib/utils';
+
+const imageUrls = [
+  "https://picsum.photos/seed/iiitpune-banner1/1920/1080",
+  "https://picsum.photos/seed/iiitpune-banner2/1920/1080",
+  "https://picsum.photos/seed/iiitpune-banner3/1920/1080",
+  "https://picsum.photos/seed/iiitpune-banner4/1920/1080",
+];
+
+const SLIDE_INTERVAL = 5000; // 5 seconds
 
 export function HeroSection() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % imageUrls.length);
+    }, SLIDE_INTERVAL);
+
+    return () => clearInterval(intervalId); // Cleanup interval on component unmount
+  }, []);
+
   return (
     <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden">
-      {/* Background Image */}
+      {/* Background Image Slider */}
       <div className="absolute inset-0 z-[-1]">
-        <Image
-          src="https://picsum.photos/seed/iiitpune-banner/1920/1080" // Placeholder banner image
-          alt="IIIT Pune Placements Banner"
-          layout="fill"
-          objectFit="cover"
-          objectPosition="center"
-          className="opacity-20" // Adjust opacity as needed
-          priority // Load hero image faster
-        />
-         {/* Gradient Overlay */}
-         <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background"></div>
+        {imageUrls.map((url, index) => (
+          <Image
+            key={url}
+            src={url}
+            alt={`IIIT Pune Placements Banner ${index + 1}`}
+            layout="fill"
+            objectFit="cover"
+            objectPosition="center"
+            className={cn(
+              "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+              index === currentIndex ? "opacity-20" : "opacity-0"
+            )}
+            priority={index === 0} // Prioritize loading the first image
+            unoptimized // Using picsum, avoid optimization limits if applicable
+          />
+        ))}
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background"></div>
       </div>
 
-
+      {/* Centered Content */}
       <div className="container relative z-10 text-center">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mb-6">
           <span className="block xl:inline">Launch Your Career with</span>{' '}
