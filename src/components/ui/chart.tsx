@@ -141,12 +141,17 @@ const ChartTooltipContent = React.forwardRef<
       const [item] = payload
       const key = `${labelKey || item.dataKey || item.name || "value"}`
       const itemConfig = getPayloadConfigFromPayload(config, item, key)
-      const value =
+      let value =
         !labelKey && typeof label === "string"
           ? config[label as keyof typeof config]?.label || label
           : itemConfig?.label
 
-      if (labelFormatter) {
+      // Fallback to the nameKey if labelKey is not found
+      if (!value && nameKey && item.payload) {
+         value = item.payload[nameKey]
+      }
+
+      if (labelFormatter && value !== undefined) {
         return (
           <div className={cn("font-medium", labelClassName)}>
             {labelFormatter(value, payload)}
@@ -167,6 +172,7 @@ const ChartTooltipContent = React.forwardRef<
       labelClassName,
       config,
       labelKey,
+      nameKey // Added nameKey dependency
     ])
 
     if (!active || !payload?.length) {
@@ -238,9 +244,10 @@ const ChartTooltipContent = React.forwardRef<
                           {itemConfig?.label || item.name}
                         </span>
                       </div>
-                      {item.value && (
+                      {item.value !== undefined && ( // Check for undefined instead of just truthy
                         <span className="font-mono font-medium tabular-nums text-foreground">
-                          {item.value.toLocaleString()}
+                           {/* Ensure value is displayed correctly */}
+                           {typeof item.value === 'number' ? item.value.toLocaleString() : String(item.value)}
                         </span>
                       )}
                     </div>
@@ -350,10 +357,19 @@ function getPayloadConfigFromPayload(
     ] as string
   }
 
-  return configLabelKey in config
-    ? config[configLabelKey]
-    : config[key as keyof typeof config]
+  // If the key exists in config, return that config.
+  if (configLabelKey in config) {
+    return config[configLabelKey]
+  }
+
+  // Fallback: If the original key exists in config (e.g., 'ctc'), return that.
+  if (key in config) {
+      return config[key as keyof typeof config]
+  }
+
+  return undefined
 }
+
 
 export {
   ChartContainer,

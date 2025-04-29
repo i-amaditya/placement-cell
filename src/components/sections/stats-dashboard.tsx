@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { TrendingUp, Users, Award, Building } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -99,8 +101,8 @@ export function StatsDashboard() {
                             axisLine={false}
                             tickFormatter={(value) => value.slice(2)} // Show '20, '21, etc.
                         />
-                        <YAxis tickLine={false} axisLine={false} tickMargin={10} />
-                        <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
+                        <YAxis tickLine={false} axisLine={false} tickMargin={10} unit="L"/>
+                        <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" nameKey="ctc" />} />
                         <Bar dataKey="ctc" fill="var(--color-ctc)" radius={4} />
                      </BarChart>
                    </ResponsiveContainer>

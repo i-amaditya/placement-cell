@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent } from "@/components/ui/card";
@@ -36,7 +38,8 @@ const RecruiterLogo = ({ src, alt, name }: { src: string, alt: string, name: str
     setError(false); // Reset error state when src changes
   }, [src]);
 
-  if (error || !src || !src.startsWith('/')) {
+  // Check if src is valid (starts with /) or if an error occurred
+  if (error || !src || typeof src !== 'string' || !src.startsWith('/')) {
     return <PlaceholderLogo name={name} />;
   }
 
