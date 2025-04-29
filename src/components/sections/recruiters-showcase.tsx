@@ -59,9 +59,9 @@ const RecruiterLogo = ({ src, alt, name }: { src: string, alt: string, name: str
 
 export function RecruitersShowcase() {
   return (
-    <section id="recruiters" className="container text-center"> {/* Ensure section text is centered */}
+    <section id="recruiters" className="container text-center py-12 md:py-16 lg:py-20"> {/* Ensure section text is centered and add padding */}
       <h2 className="text-3xl font-bold mb-8">Our Esteemed Recruiters</h2>
-      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
+      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
         We are proud to partner with a diverse range of leading companies from various industries who recognize the talent at IIIT Pune.
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
@@ -85,7 +85,7 @@ export function RecruitersShowcase() {
           </Card>
         ))}
       </div>
-       <div className="text-center mt-12">
+       <div className="text-center mt-12"> {/* text-center inherited */}
          <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
            Become a Recruiter
          </Button>

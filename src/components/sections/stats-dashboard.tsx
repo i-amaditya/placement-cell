@@ -1,7 +1,8 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { TrendingUp, Users, Award, Building } from 'lucide-react';
+import { TrendingUp, Award, Building } from 'lucide-react'; // Removed unused Users icon
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
   ChartConfig,
@@ -39,12 +40,13 @@ const recentPlacements = [
 
 export function StatsDashboard() {
   return (
-    <section id="dashboard" className="container text-center"> {/* Ensure section text is centered */}
+    <section id="dashboard" className="container text-center py-12 md:py-16 lg:py-20"> {/* Added standard section padding */}
       <h2 className="text-3xl font-bold mb-8">Placement Statistics</h2>
-      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
+      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
         IIIT Pune boasts consistently high placement rates with students securing positions in top-tier companies across various sectors. Explore our key metrics below.
       </p>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12 text-left"> {/* Reset text align for cards */}
+      {/* Stat Cards Grid - Kept text-left for card content readability */}
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12 text-left">
         <Card className="hover:shadow-lg transition-shadow duration-300">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Offers</CardTitle>
@@ -87,9 +89,11 @@ export function StatsDashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-8 text-left"> {/* Reset text align for chart/table cards */}
+      {/* Chart and Table Grid - Kept text-left for overall grid item alignment */}
+      <div className="grid gap-8 text-left">
          <Card className="hover:shadow-lg transition-shadow duration-300">
-            <CardHeader className="text-center"> {/* Center header text */}
+            {/* Card Header explicitly centered */}
+            <CardHeader className="text-center">
                 <CardTitle>Average CTC Trend</CardTitle>
                 <CardDescription>Lakhs Per Annum (LPA) over recent years</CardDescription>
             </CardHeader>
@@ -115,7 +119,8 @@ export function StatsDashboard() {
          </Card>
 
          <Card className="hover:shadow-lg transition-shadow duration-300">
-            <CardHeader className="text-center"> {/* Center header text */}
+             {/* Card Header explicitly centered */}
+            <CardHeader className="text-center">
                 <CardTitle>Recent Placements Highlights</CardTitle>
                  <CardDescription>A glimpse of recent successful placements.</CardDescription>
             </CardHeader>
@@ -123,7 +128,8 @@ export function StatsDashboard() {
                  <Table>
                    <TableHeader>
                      <TableRow>
-                       <TableHead className="w-[30%] text-left">Student</TableHead> {/* Keep table headers aligned */}
+                       {/* Table headers aligned for readability */}
+                       <TableHead className="w-[30%] text-left">Student</TableHead>
                        <TableHead className="w-[30%] text-left">Company</TableHead>
                        <TableHead className="w-[20%] text-right">Package</TableHead>
                        <TableHead className="w-[20%] text-left">Role</TableHead>
@@ -132,6 +138,7 @@ export function StatsDashboard() {
                    <TableBody>
                      {recentPlacements.map((placement) => (
                        <TableRow key={placement.student}>
+                         {/* Table cells aligned for readability */}
                          <TableCell className="font-medium text-left">{placement.student}</TableCell>
                          <TableCell className="text-left">{placement.company}</TableCell>
                          <TableCell className="text-right">{placement.package}</TableCell>

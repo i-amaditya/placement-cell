@@ -35,10 +35,10 @@ const stories = [
 
 export function SuccessStories() {
   return (
-    <section id="stories" className="bg-secondary">
+    <section id="stories" className="bg-secondary py-12 md:py-16 lg:py-20"> {/* Added standard section padding */}
       <div className="container text-center"> {/* Ensure container text is centered */}
         <h2 className="text-3xl font-bold mb-8">Student Success Stories</h2>
-        <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
+        <p className="text-muted-foreground mb-12 max-w-2xl mx-auto"> {/* text-center inherited */}
           Hear directly from our alumni about their journey at IIIT Pune and how it shaped their careers.
         </p>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 text-left"> {/* Reset text align for cards */}

@@ -1,19 +1,20 @@
-import type {Metadata} from 'next';
-import { Geist, Geist_Mono } from 'next/font/google'; // Changed to Geist
+import type { Metadata } from 'next';
+import { GeistSans } from 'geist/font/sans'; // Import GeistSans from geist/font/sans
+import { GeistMono } from 'geist/font/mono';   // Import GeistMono from geist/font/mono
 import './globals.css';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
-const geistSans = Geist({
+const geistSans = GeistSans({
   variable: '--font-geist-sans',
-  subsets: ['latin'],
+  // subsets aren't needed for Geist fonts in this manner
 });
 
-const geistMono = Geist_Mono({
+const geistMono = GeistMono({
   variable: '--font-geist-mono',
-  subsets: ['latin'],
+  // subsets aren't needed for Geist fonts in this manner
 });
 
 export const metadata: Metadata = {
@@ -34,13 +35,12 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body
         className={cn(
-          geistSans.variable,
-          geistMono.variable,
-          'antialiased min-h-screen flex flex-col'
+          geistSans.variable, // Apply Geist Sans variable
+          geistMono.variable,  // Apply Geist Mono variable
+          'antialiased min-h-screen flex flex-col font-sans' // Use font-sans which will default to --font-geist-sans
         )}
       >
         <Header />
-        {/* Removed flex-grow from main to allow Hero to take full screen */}
         <main>
           {children}
         </main>
