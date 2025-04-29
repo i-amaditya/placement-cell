@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, Briefcase } from 'lucide-react';
+import { SettingsButton } from '@/components/settings-button'; // Import the SettingsButton
 
 export function Header() {
   const navItems = [
@@ -20,8 +21,8 @@ export function Header() {
             IIIT Pune Placements
           </span>
         </Link>
-        {/* Removed flex-1 to allow the right section to push the button to the end */}
-        <nav className="hidden md:flex gap-6">
+        {/* Main navigation */}
+        <nav className="hidden md:flex flex-1 gap-6"> {/* Use flex-1 to take available space */}
           {navItems.map((item) => (
             <Link
               key={item.name}
@@ -32,13 +33,13 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        {/* This div now correctly pushes content to the right due to flex-1 */}
-        <div className="flex flex-1 items-center justify-end space-x-4">
-          {/* Placeholder for potential future elements like Auth */}
+        {/* Right-aligned section */}
+        <div className="flex items-center justify-end space-x-4">
           <Button variant="outline" size="sm" className="hidden sm:inline-flex">
             Recruiter Login
           </Button>
-           {/* Mobile Menu */}
+          <SettingsButton /> {/* Add the Settings Button */}
+           {/* Mobile Menu Trigger */}
            <Sheet>
              <SheetTrigger asChild>
                <Button variant="ghost" size="icon" className="md:hidden">

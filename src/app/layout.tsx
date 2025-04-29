@@ -6,18 +6,36 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
-
-// These are objects containing font information, including the CSS variable name.
-// They are not functions to be called.
+import { ThemeProvider } from '@/components/theme-provider';
+import { SettingsProvider, useSettings } from '@/context/settings-context';
 
 export const metadata: Metadata = {
   title: 'IIIT Pune Placements Hub',
   description: 'Placement statistics, success stories, and recruiters at IIIT Pune.',
   icons: {
-    // It's generally better to have a favicon, but per instructions, we avoid generating non-textual files.
-    // icon: "/favicon.ico",
+    // icon: "/favicon.ico", // Avoid generating non-textual files per instructions
   },
 };
+
+// Inner component to access settings context for applying styles
+function BodyStyling({ children }: { children: React.ReactNode }) {
+  const { textSizeMultiplier, highlightLinks } = useSettings();
+
+  return (
+    <body
+      className={cn(
+        GeistSans.variable,
+        GeistMono.variable,
+        'antialiased min-h-screen flex flex-col font-sans'
+      )}
+      style={{ fontSize: `${textSizeMultiplier * 100}%` }} // Apply text size multiplier
+      data-highlight-links={highlightLinks} // Apply link highlighting attribute
+    >
+      {children}
+    </body>
+  );
+}
+
 
 export default function RootLayout({
   children,
@@ -25,21 +43,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={cn(
-          GeistSans.variable, // Apply Geist Sans variable directly
-          GeistMono.variable,  // Apply Geist Mono variable directly
-          'antialiased min-h-screen flex flex-col font-sans' // font-sans will use --font-geist-sans
-        )}
-      >
-        <Header />
-        <main className="flex-grow"> {/* Ensure main content area can grow */}
-          {children}
-        </main>
-        <Footer />
-        <Toaster />
-      </body>
+    <html lang="en" suppressHydrationWarning className="scroll-smooth">
+       {/* suppressHydrationWarning is recommended by next-themes */}
+       <SettingsProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+           <BodyStyling>
+              <Header />
+              <main className="flex-grow"> {/* Ensure main content area can grow */}
+                {children}
+              </main>
+              <Footer />
+              <Toaster />
+           </BodyStyling>
+        </ThemeProvider>
+      </SettingsProvider>
     </html>
   );
 }
