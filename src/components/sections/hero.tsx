@@ -18,8 +18,12 @@ const SLIDE_INTERVAL = 5000; // 5 seconds
 
 export function HeroSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
+    // Trigger animation once the component mounts
+    setIsLoaded(true);
+
     const intervalId = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % imageUrls.length);
     }, SLIDE_INTERVAL);
@@ -28,7 +32,10 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden">
+    <section className={cn(
+      "relative min-h-screen flex items-center justify-center overflow-hidden transition-opacity duration-1000 ease-in-out",
+       isLoaded ? "opacity-100" : "opacity-0" // Fade in on load
+      )}>
       {/* Background Image Slider */}
       <div className="absolute inset-0 z-[-1]">
         {imageUrls.map((url, index) => (
@@ -36,7 +43,7 @@ export function HeroSection() {
             key={url}
             src={url}
             alt={`IIIT Pune Placements Banner ${index + 1}`}
-            layout="fill"
+            fill // Use fill instead of layout="fill" in newer Next.js
             objectFit="cover"
             objectPosition="center"
             className={cn(
@@ -52,7 +59,7 @@ export function HeroSection() {
       </div>
 
       {/* Centered Content */}
-      <div className="container relative z-10 text-center">
+      <div className="container relative z-10 text-center px-4">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mb-6">
           <span className="block xl:inline">Launch Your Career with</span>{' '}
           <span className="block text-primary xl:inline">IIIT Pune Placements</span>
@@ -60,7 +67,7 @@ export function HeroSection() {
         <p className="max-w-md mx-auto text-lg text-foreground/80 sm:text-xl md:mt-5 md:max-w-3xl mb-10">
           Connecting bright minds with leading industries. Explore opportunities, success stories, and placement statistics at the Indian Institute of Information Technology, Pune.
         </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
           <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 transition-transform transform hover:scale-105 shadow-lg">
             <Link href="#dashboard">
               Explore Stats <ArrowRight className="ml-2 h-5 w-5" />

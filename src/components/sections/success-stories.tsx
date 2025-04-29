@@ -36,12 +36,12 @@ const stories = [
 export function SuccessStories() {
   return (
     <section id="stories" className="bg-secondary">
-      <div className="container">
-        <h2 className="text-3xl font-bold text-center mb-8">Student Success Stories</h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+      <div className="container text-center"> {/* Ensure container text is centered */}
+        <h2 className="text-3xl font-bold mb-8">Student Success Stories</h2>
+        <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
           Hear directly from our alumni about their journey at IIIT Pune and how it shaped their careers.
         </p>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 text-left"> {/* Reset text align for cards */}
           {stories.map((story) => (
             <Card key={story.name} className="flex flex-col hover:shadow-lg transition-shadow duration-300">
               <CardHeader className="flex-row gap-4 items-center">

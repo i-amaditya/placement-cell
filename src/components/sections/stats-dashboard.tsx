@@ -16,7 +16,9 @@ const chartData = [
   { year: "2021", ctc: 14.8 },
   { year: "2022", ctc: 16.2 },
   { year: "2023", ctc: 18.5 },
-  { year: "2024", ctc: 20.1 }, // Assuming data for 2024
+  { year: "2024", ctc: 20.1 },
+  { year: "2025", ctc: 21.8 }, // Added 2025 data
+  { year: "2026", ctc: 23.5 }, // Added 2026 data
 ];
 
 const chartConfig = {
@@ -31,18 +33,18 @@ const recentPlacements = [
  { student: "Priya Singh", company: "Microsoft", package: "32 LPA", role: "Data Scientist" },
  { student: "Rohan Verma", company: "Amazon", package: "30 LPA", role: "SDE" },
  { student: "Sneha Patil", company: "Flipkart", package: "28 LPA", role: "Product Analyst" },
- { student: "Amit Kumar", company: "Adobe", package: "29 LPA", role: "Frontend Developer" }, // Added more data
- { student: "Sunita Rao", company: "Salesforce", package: "31 LPA", role: "Backend Engineer" }, // Added more data
+ { student: "Amit Kumar", company: "Adobe", package: "29 LPA", role: "Frontend Developer" },
+ { student: "Sunita Rao", company: "Salesforce", package: "31 LPA", role: "Backend Engineer" },
 ];
 
 export function StatsDashboard() {
   return (
-    <section id="dashboard" className="container">
-      <h2 className="text-3xl font-bold text-center mb-8">Placement Statistics</h2>
-      <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+    <section id="dashboard" className="container text-center"> {/* Ensure section text is centered */}
+      <h2 className="text-3xl font-bold mb-8">Placement Statistics</h2>
+      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
         IIIT Pune boasts consistently high placement rates with students securing positions in top-tier companies across various sectors. Explore our key metrics below.
       </p>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-12 text-left"> {/* Reset text align for cards */}
         <Card className="hover:shadow-lg transition-shadow duration-300">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Offers</CardTitle>
@@ -85,15 +87,14 @@ export function StatsDashboard() {
         </Card>
       </div>
 
-      {/* Changed grid layout here: Removed lg:grid-cols-2 */}
-      <div className="grid gap-8">
+      <div className="grid gap-8 text-left"> {/* Reset text align for chart/table cards */}
          <Card className="hover:shadow-lg transition-shadow duration-300">
-            <CardHeader>
+            <CardHeader className="text-center"> {/* Center header text */}
                 <CardTitle>Average CTC Trend</CardTitle>
-                <CardDescription>Lakhs Per Annum (LPA) over the last 5 years</CardDescription>
+                <CardDescription>Lakhs Per Annum (LPA) over recent years</CardDescription>
             </CardHeader>
             <CardContent>
-                <ChartContainer config={chartConfig} className="h-[300px] w-full"> {/* Increased height slightly */}
+                <ChartContainer config={chartConfig} className="h-[300px] w-full">
                    <ResponsiveContainer width="100%" height="100%">
                      <BarChart accessibilityLayer data={chartData} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
                         <CartesianGrid vertical={false} strokeDasharray="3 3" />
@@ -102,10 +103,10 @@ export function StatsDashboard() {
                             tickLine={false}
                             tickMargin={10}
                             axisLine={false}
-                            tickFormatter={(value) => value.slice(2)} // Show '20, '21, etc.
+                            tickFormatter={(value) => value} // Show full year
                         />
                         <YAxis tickLine={false} axisLine={false} tickMargin={10} unit="L"/>
-                        <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" nameKey="ctc" />} />
+                        <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" nameKey="year" />} />
                         <Bar dataKey="ctc" fill="var(--color-ctc)" radius={4} />
                      </BarChart>
                    </ResponsiveContainer>
@@ -114,7 +115,7 @@ export function StatsDashboard() {
          </Card>
 
          <Card className="hover:shadow-lg transition-shadow duration-300">
-            <CardHeader>
+            <CardHeader className="text-center"> {/* Center header text */}
                 <CardTitle>Recent Placements Highlights</CardTitle>
                  <CardDescription>A glimpse of recent successful placements.</CardDescription>
             </CardHeader>
@@ -122,19 +123,19 @@ export function StatsDashboard() {
                  <Table>
                    <TableHeader>
                      <TableRow>
-                       <TableHead className="w-[30%]">Student</TableHead> {/* Adjusted width */}
-                       <TableHead className="w-[30%]">Company</TableHead> {/* Adjusted width */}
-                       <TableHead className="w-[20%] text-right">Package</TableHead> {/* Adjusted width */}
-                       <TableHead className="w-[20%]">Role</TableHead> {/* Added Role back */}
+                       <TableHead className="w-[30%] text-left">Student</TableHead> {/* Keep table headers aligned */}
+                       <TableHead className="w-[30%] text-left">Company</TableHead>
+                       <TableHead className="w-[20%] text-right">Package</TableHead>
+                       <TableHead className="w-[20%] text-left">Role</TableHead>
                      </TableRow>
                    </TableHeader>
                    <TableBody>
                      {recentPlacements.map((placement) => (
                        <TableRow key={placement.student}>
-                         <TableCell className="font-medium">{placement.student}</TableCell>
-                         <TableCell>{placement.company}</TableCell>
+                         <TableCell className="font-medium text-left">{placement.student}</TableCell>
+                         <TableCell className="text-left">{placement.company}</TableCell>
                          <TableCell className="text-right">{placement.package}</TableCell>
-                         <TableCell>{placement.role}</TableCell> {/* Added Role cell */}
+                         <TableCell className="text-left">{placement.role}</TableCell>
                        </TableRow>
                      ))}
                    </TableBody>

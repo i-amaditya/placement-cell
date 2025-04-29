@@ -59,9 +59,9 @@ const RecruiterLogo = ({ src, alt, name }: { src: string, alt: string, name: str
 
 export function RecruitersShowcase() {
   return (
-    <section id="recruiters" className="container">
-      <h2 className="text-3xl font-bold text-center mb-8">Our Esteemed Recruiters</h2>
-      <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+    <section id="recruiters" className="container text-center"> {/* Ensure section text is centered */}
+      <h2 className="text-3xl font-bold mb-8">Our Esteemed Recruiters</h2>
+      <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
         We are proud to partner with a diverse range of leading companies from various industries who recognize the talent at IIIT Pune.
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
@@ -82,7 +82,6 @@ export function RecruitersShowcase() {
                  </Button>
               </Link>
             </CardContent>
-            {/* <p className="text-center text-sm font-medium p-2 bg-secondary">{recruiter.name}</p> */}
           </Card>
         ))}
       </div>
@@ -94,8 +93,3 @@ export function RecruitersShowcase() {
     </section>
   );
 }
-
-// Removed Node.js specific code (fs, path, require)
-// The component now uses a stateful error handling approach within the RecruiterLogo component
-// to display placeholders if logos fail to load, which is suitable for Next.js.
-// Ensure actual logo files exist in the `public/logos` directory for them to be served correctly.

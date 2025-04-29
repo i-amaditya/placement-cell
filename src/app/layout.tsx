@@ -40,7 +40,10 @@ export default function RootLayout({
         )}
       >
         <Header />
-        <main className="flex-grow">{children}</main>
+        {/* Removed flex-grow from main to allow Hero to take full screen */}
+        <main>
+          {children}
+        </main>
         <Footer />
         <Toaster />
       </body>
