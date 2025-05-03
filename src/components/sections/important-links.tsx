@@ -3,12 +3,38 @@ import { Link as LinkIcon, ExternalLink } from "lucide-react";
 import Link from 'next/link';
 import { Button } from "../ui/button";
 
+// Updated links data
 const links = [
-  { title: "Placement Brochure", description: "Download the latest placement brochure.", href: "#", icon: <LinkIcon className="h-5 w-5 text-primary" /> },
-  { title: "Placement Policy", description: "Read the official placement policy document.", href: "#", icon: <LinkIcon className="h-5 w-5 text-primary" /> },
-  { title: "Training & Placement Cell (CDCRC)", description: "Visit the CDCRC portal.", href: "https://placement.iiitp.ac.in/", icon: <LinkIcon className="h-5 w-5 text-primary" /> },
-  { title: "Alumni Network", description: "Connect with IIIT Pune alumni.", href: "#", icon: <LinkIcon className="h-5 w-5 text-primary" /> },
-  { title: "Academic Calendar", description: "View the current academic schedule.", href: "#", icon: <LinkIcon className="h-5 w-5 text-primary" /> },
+  {
+    title: "Placement Brochure",
+    description: "Download the latest placement brochure.",
+    href: "https://placements.iiitp.ac.in/placement8/broc.pdf", // Updated link
+    icon: <LinkIcon className="h-5 w-5 text-primary" />
+  },
+  {
+    title: "Placement Policy",
+    description: "Read the official placement policy document.",
+    href: "https://placements.iiitp.ac.in/placement8/policy.pdf", // Updated link
+    icon: <LinkIcon className="h-5 w-5 text-primary" />
+  },
+  {
+    title: "Job Announcement Form", // Updated title
+    description: "Access the form for job announcements.", // Updated description slightly
+    href: "https://placements.iiitp.ac.in/placement8/anouce.pdf", // Updated link
+    icon: <LinkIcon className="h-5 w-5 text-primary" />
+  },
+  {
+    title: "Alumni Network",
+    description: "Connect with IIIT Pune alumni.",
+    href: "#", // Placeholder - update if a link is available
+    icon: <LinkIcon className="h-5 w-5 text-primary" />
+  },
+  {
+    title: "Academic Calendar",
+    description: "View the current academic schedule.",
+    href: "https://www.iiitp.ac.in/page/odd-semester-ay-2024-25", // Updated link
+    icon: <LinkIcon className="h-5 w-5 text-primary" />
+  },
 ];
 
 export function ImportantLinksSection() {
