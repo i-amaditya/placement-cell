@@ -10,13 +10,13 @@ export function Footer() {
 
         {/* Social Media Links */}
         <div className="flex justify-center space-x-4 mt-4 mb-2">
-          <Link href="#" aria-label="IIIT Pune LinkedIn" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+          <Link href="https://www.linkedin.com/company/cdcrciiitp/" aria-label="IIIT Pune LinkedIn" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
             <Linkedin className="h-5 w-5" />
           </Link>
-          <Link href="#" aria-label="IIIT Pune Facebook" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+          <Link href="https://www.facebook.com/iiitpune" aria-label="IIIT Pune Facebook" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
             <Facebook className="h-5 w-5" />
           </Link>
-          <Link href="#" aria-label="IIIT Pune Twitter" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+          <Link href="https://x.com/IIIT_Pune" aria-label="IIIT Pune Twitter" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
             <Twitter className="h-5 w-5" /> {/* Using Twitter icon for X/Twitter */}
           </Link>
           {/* Add other social media links as needed */}
