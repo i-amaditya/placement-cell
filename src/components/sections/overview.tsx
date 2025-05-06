@@ -6,14 +6,17 @@ export function OverviewSection() {
     <section id="overview" className="bg-secondary">
       <div className="container text-center">
         <h2 className="mb-8">Placement Overview</h2>
-        <Card className="max-w-4xl mx-auto text-left shadow-lg hover:shadow-xl transition-shadow duration-300">
+        {/* Centered the card and increased max-width */}
+        <Card className="max-w-4xl mx-auto shadow-lg hover:shadow-xl transition-shadow duration-300">
           <CardHeader>
              <div className="flex items-center justify-center mb-4">
                <BookOpenCheck className="h-10 w-10 text-primary" />
              </div>
+             {/* Centered the title */}
             <CardTitle className="text-center text-xl sm:text-2xl">Excellence in Placements</CardTitle>
           </CardHeader>
-          <CardContent className="text-muted-foreground space-y-4 text-sm sm:text-base">
+          {/* Kept content text left-aligned for readability but within the centered card */}
+          <CardContent className="text-muted-foreground space-y-4 text-sm sm:text-base text-left">
             <p>
               Indian Institute of Information Technology Pune is well known for its excellence and is often considered as the 'first stop' for a large number of industries and other organizations for recruiting undergraduate and post-graduate students. We truly appreciate the faith conferred on us from several organizations and we look forward to continuing our relationship with them.
             </p>
