@@ -8,6 +8,9 @@ import { ExternalLink } from 'lucide-react';
 import * as React from 'react'; // Import React
 
 // Example recruiter data - replace with actual logos and links
+// Note: The logo paths like '/logos/google.svg' require corresponding image files
+// to exist in the `public/logos` directory of your project.
+// Without these files, the placeholder will be shown.
 const recruiters = [
   { name: "Google", logo: "/logos/google.svg", website: "https://careers.google.com/" },
   { name: "Microsoft", logo: "/logos/microsoft.svg", website: "https://careers.microsoft.com/" },
@@ -52,6 +55,7 @@ const RecruiterLogo = ({ src, alt, name }: { src: string, alt: string, name: str
       className="h-12 sm:h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300" // Adjusted height for smaller screens
       onError={() => setError(true)}
       style={{ width: 'auto' }} // Allow natural aspect ratio scaling
+      data-ai-hint="company logo" // Added data-ai-hint
     />
   );
 };

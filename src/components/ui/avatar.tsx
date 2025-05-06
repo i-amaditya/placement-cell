@@ -22,12 +22,12 @@ Avatar.displayName = AvatarPrimitive.Root.displayName
 
 const AvatarImage = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Image>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
+  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image> & {'data-ai-hint'?: string} // Add data-ai-hint prop type
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Image
     ref={ref}
     className={cn("aspect-square h-full w-full", className)}
-    {...props}
+    {...props} // Spread all props including data-ai-hint
   />
 ))
 AvatarImage.displayName = AvatarPrimitive.Image.displayName

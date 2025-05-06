@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Quote } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const stories = [
   {
@@ -43,11 +44,20 @@ export function SuccessStories() {
         </p>
         {/* Adjusted grid for responsiveness */}
         <div className="grid gap-6 sm:gap-8 md:grid-cols-1 lg:grid-cols-3 max-w-6xl mx-auto">
-          {stories.map((story) => (
-            <Card key={story.name} className="flex flex-col hover:shadow-lg transition-shadow duration-300 text-left h-full"> {/* Ensured card takes full height */}
+          {stories.map((story, index) => (
+            <Card
+              key={story.name}
+              className={cn(
+                "flex flex-col text-left h-full",
+                "transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", // Enhanced hover effect
+                "animate-subtle-float" // Added continuous float animation
+              )}
+              style={{ animationDelay: `${index * 0.2}s` }} // Stagger animation start
+            >
               <CardHeader className="flex-row gap-4 items-center">
                  <Avatar className="h-12 w-12">
-                   <AvatarImage src={story.image} alt={story.name} />
+                   {/* Added data-ai-hint */}
+                   <AvatarImage src={story.image} alt={story.name} data-ai-hint="person profile"/>
                    <AvatarFallback>{story.avatarFallback}</AvatarFallback>
                  </Avatar>
                  <div>
