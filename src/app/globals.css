@@ -104,6 +104,13 @@ body {
   }
 }
 
+/* Keyframes for horizontal scrolling */
+@keyframes scroll-horizontal {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* Scroll by half the width (since content is duplicated) */
+}
+
+
 @layer base {
   * {
     @apply border-border;
@@ -130,5 +137,12 @@ body {
    /* Highlight links style */
    body[data-highlight-links="true"] a {
     @apply underline decoration-primary underline-offset-4 decoration-2;
+  }
+}
+
+/* Add utility class for the animation */
+@layer utilities {
+  .animate-scroll-horizontal {
+    animation: scroll-horizontal 40s linear infinite; /* Adjust duration as needed */
   }
 }
