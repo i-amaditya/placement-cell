@@ -67,13 +67,14 @@ export function HeroSection() {
       </div>
 
       {/* Centered Content */}
-      <div className="container relative z-10 text-center px-4 py-16 sm:py-24 lg:py-32"> {/* Added padding inside container */}
+      <div className="container relative z-10 text-center px-4 py-16 sm:py-24 lg:py-32"> {/* Use container for centering and padding */}
         {/* Adjusted responsive heading sizes */}
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mb-6">
           <span className="block xl:inline">Launch Your Career with</span>{' '}
           <span className="block text-primary xl:inline">IIIT Pune Placements</span>
         </h1>
-        <p className="max-w-md mx-auto text-base sm:text-lg text-foreground/80 md:mt-5 md:max-w-3xl mb-10">
+        {/* Increased max-width for the paragraph to span wider */}
+        <p className="max-w-xl mx-auto text-base sm:text-lg text-foreground/80 md:mt-5 md:max-w-4xl mb-10">
           Connecting bright minds with leading industries. Explore opportunities, success stories, and placement statistics at the Indian Institute of Information Technology, Pune.
         </p>
         {/* Responsive button layout */}
